@@ -165,7 +165,7 @@ _Seed Tool also doesn't currently resolve the following adversaries of note: Bla
 
 ## Interoperability
 
-<a href="https://raw.githubusercontent.com/BlockchainCommons/GordianSeedTool-iOS/master/images/st-export.jpeg"><img src="https://raw.githubusercontent.com/BlockchainCommons/GordianSeedTool-iOS/master/images/st-export.jpeg" align="right" width=250 style="border:1px solid black;"></a>
+<a href="https://developer.blockchaincommons.com/assets/screenshots/gstios/st-export.jpeg"><img src="https://developer.blockchaincommons.com/assets/screenshots/gstios/st-export.jpeg" align="right" width=250 style="border:1px solid black;"></a>
 
 Seed Tool maximizes the ways that a user can get data into the app:
 
@@ -200,7 +200,7 @@ The full source code for Gordian Seed Tool is available through [Git Hub](https:
 
 ## Final Notes
 
-Gordian Seed Tool is a reference implementation meant to demonstrate the [Gordian Principles](https://github.com/BlockchainCommons/Gordian#gordian-principles) and the [Gordian Architecture](https://github.com/BlockchainCommons/Gordian#overview-gordian-architectural-model). Though we believe the level of security and resilience built into Apple's hardware and software is strong, we also suspect that a dedicated hardware solution would be stronger, both because it would be built with security as a prime goal and because it would have a smaller attack surface.
+Gordian Seed Tool is a reference implementation meant to demonstrate the [Gordian Principles](https://github.com/BlockchainCommons/Gordian#gordian-principles) and the [Gordian Architecture](https://developer.blockchaincommons.com/architecture/). Though we believe the level of security and resilience built into Apple's hardware and software is strong, we also suspect that a dedicated hardware solution would be stronger, both because it would be built with security as a prime goal and because it would have a smaller attack surface.
 
 Independence comes from user choice, privacy from user control, and resilience from seeds being automatically backed up (with additional options for sharing). Openness is demonstrated by creating the maximium interoperability reasonable, covering three different generations of interoperable specifications. We generally classify them as follows, in order of decreasing desirability:
 
