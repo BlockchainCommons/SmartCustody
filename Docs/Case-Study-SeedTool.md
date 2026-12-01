@@ -17,7 +17,7 @@ Seed Tool does not create transactions nor send them to the network. It is a see
 
 ## Usage
 
-<a href="https://developer.blockchaincommons.com/assets/images/screenshots/gstios/st-listing.jpeg"><img src="https://developer.blockchaincommons.com/assets/images/screenshots/gstios/st-listing.jpeg" align="right" width=250 style="border:1px solid black;"></a>
+<a href="https://developer.blockchaincommons.com/assets/screenshots/gstios/st-listing.jpeg"><img src="https://developer.blockchaincommons.com/assets/screenshots/gstios/st-listing.jpeg" align="right" width=250 style="border:1px solid black;"></a>
 
 The Gordian Seed Tool stores seeds, optimally on an airgapped mobile device, and then allows their usage.
 
