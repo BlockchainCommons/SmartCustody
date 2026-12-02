@@ -28,7 +28,10 @@ The normal process for using a Passport Core is:
 
 _Note that this case study uses the term "transaction coordinator" to refer to the desktop or mobile software that watches over the account associated with the key on the Passport Core and creates and transmits transactions. These apps have more commonly been called "software wallets", but when used with a hardware wallet such as Passport Core, the software app holds no private keys, and so the term "wallet" is not entirely correct. For that reason, and to avoid overload of the term, the more practical "transaction coordinator" is used. See [Gordian Architecture Roles](https://github.com/BlockchainCommons/Gordian#gordian-architecture-roles) for more._
 
-## Gordian Principles
+
+
+
+
 
 As an airgapped wallet, the Passport Core matches the general design of the [Gordian Architecture](https://github.com/BlockchainCommons/Gordian#overview-gordian-architectural-model).
 It interacts with the more specific Gordian Principles as follows:
