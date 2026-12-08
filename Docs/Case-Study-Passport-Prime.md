@@ -54,6 +54,10 @@ Though Envoy is required for first-time setup of a Passport Prime, afterward it 
 
 We have been told that in KeyOS 1.5.0, it will also be possible to turn off the bluetooth that is used in the default Envoy setup, to cut out a potential attack vector that is not being used if a user is instead choosing to work with another coordinator.
 
+## Backups
+
+A Passport Prime using Envoy can also backup metadata, including settings, Bitcoin account data, multisig configurations, 2FA codes, and U2F security key registrations. The metadata is encrypted with the master key and identified with the SHA-256 hash of the master key. Only the user should be able to identify their metadata package (assuming no man-in-the-middle recording of the hash) and only the user can decrypt their metadata package (since they hold their full master key and Foundation Devices only has a single share).
+
 ## Gordian Principles
 
 Foundation Devices' previous hardware wallet, the Passport Core, generally met the [Gordian Principles](https://developer.blockchaincommons.com/principles/). The Passport Prime expands on that with a more usable and accessible device.
@@ -98,9 +102,10 @@ Minimizing Single Points of Compromise (SPOC) protects data from theft: on the P
 **Pros:**
 
 * The physical device is protected by a PIN.
-* Backups are protected with Shamir's Secret Sharing: two shares are required to compromise.
 * A Secure Element stores the private keys.
 * Tamper detection erases the master key if tampering is detected.
+* Key backups are protected with Shamir's Secret Sharing: two shares are required to compromise.
+* Metadata backups are protected with the user's master key, which never leaves their device (unless they backup the seed words somewhere).
 * Passport Prime can be used to easily generate multisigs on transaction coordinators.
 * An additional passphrase can be applied to an individual account.
 
@@ -115,11 +120,11 @@ Minimizing Single Points of Failure (SPOF) protects data from loss. Like the Pas
 * Backups can be verified by Passport Prime.
 * Passport Prime also gives access to mnemonic seed words.
 * Restoring using either seed words or NFC cards is simple and the reconstruction of the master key using shares is automated.
-* While supporting the use of multisigs, Passport Prime backs up complete information on the multisig.
+* Passport Prime backs up a variety of other metadata (and generally, the more metadata that's stored, the more resilient a user's setup is).
 
 **Neutral:**
 
-* PIN can lock user out of device if lost, but key can still be recovered from cards.
+* PIN can lock user out of device if lost, but the master key can still be recovered from cards.
 * Passphrase can lock user out of account if lost, but it can still be rebuilt from backups.
 
 ### Openness
