@@ -188,6 +188,10 @@ Passport Prime provides dual-protection against physical theft mainly through it
 
 The back-ups are similarly protected as long as they're kept separate: one backup card being stolen reveals nothing about the secret.
 
+### Process Fatigue
+
+The Passport Prime's ease of use also means that users are unlikely to suffer from process fatigue, where they might make mistakes is a system was more complex. But here, they just create a transaction on their coordinator, OK it on the Passport Prime, and then send it from the coordinator. It's particularly non-fatiguing if using Envoy where all the data exchange is automated.
+
 ### Social Engineering
 
 The Passport devices all faced a strong social engineering attack in October 2026 when a fraudulent email redirected users of the Passport to a phishing page. Foundation offered two defenses against this. First, through their very distinctive [".xyz" webpage](https://foundation.xyz/): careful users who were directed to a different webpage would have immediately noticed the issue. Second, through a strong set of warnings on the BIP-39 seed page on the Passport Prime requiring users to check off acknowledgements that Foundation Devices would never ask for the seed words that the phishers were asking for.
