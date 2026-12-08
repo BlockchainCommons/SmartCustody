@@ -14,7 +14,7 @@ Foundation Devices is a second-generation hardware wallet that holds seeds and c
 
 <img src="https://raw.githubusercontent.com/BlockchainCommons/SmartCustody/master/Images/casestudy/cs-passport-1.jpg" width=350 align="right">
 
-The Passport Founder's Edition holds seeds, whose xpubs it shares with a chosen transaction coordinator, which will act as creator and transmitter of transactions, as well as being a watch-only wallet. Transactions are then prepared by the transaction coordinator and sent to the Passport Core via airgap (or MicroSD) for signing.
+The Passport Founder's Edition holds seeds, whose xpubs it shares with a chosen transaction coordinator, which will act as creator and transmitter of transactions, as well as being a watch-only wallet. Transactions are then prepared by the transaction coordinator and sent to the Passport Founder's Edition via airgap (or MicroSD) for signing.
 
 The normal process for using a Passport Founder's Edition is:
 
@@ -23,7 +23,7 @@ The normal process for using a Passport Founder's Edition is:
 3. Back up Passport to two included MicroSD cards.
 4. Pair Passport Founder's Edition with transaction coordinator by displaying QR code on Passport Founder's Edition and reading it on the transaction-coordinator app. This transfers account information (a hdpath and xpub) to the Mobile App, encoded as `ur:bytes`. This may be done to create a watch-only single-sig wallet or to provide one key for a multi-sig wallet. 
 6. Receive funds using addresses revealed by the transaction coordinator.
-7. Send funds by creating a transaction on the transaction coordinator, then generating a PSBT for signing. Formats supported by Passport Core include `ur:crypto-psbt` encoded as a QR or PSBTs transferred by MicroSD.
+7. Send funds by creating a transaction on the transaction coordinator, then generating a PSBT for signing. Formats supported by Passport Founder's Edition include `ur:crypto-psbt` encoded as a QR or PSBTs transferred by MicroSD.
 8. Read and sign the transaction on the Passport Founder's Edition, then send it back to the transaction coordinator as a `ur:crypto-psbt` encoded in a QR.
 
 _Note that this case study uses the term "transaction coordinator" to refer to the desktop or mobile software that watches over the account associated with the key on the Passport Founder's Edition and creates and transmits transactions. These apps have more commonly been called "software wallets", but when used with a hardware wallet such as Passport Founder's Edition, the software app holds no private keys, and so the term "wallet" is not entirely correct. For that reason, and to avoid overload of the term, the more practical "transaction coordinator" is used. See [Gordian Architecture Roles](https://github.com/BlockchainCommons/Gordian#gordian-architecture-roles) for more._
@@ -167,7 +167,7 @@ Firmware upgrades are possible using a MicroSD card.
 
 Passport Founder's Edition implements much the same architecture that Blockchain Commons suggests in its reference implementation [Gordian Seed Tool](https://apps.apple.com/us/app/gordian-seed-tool/id1545088229), but with a independent hardware foundation, which offers a smaller attack surface than a full mobile device such as an iPhone. Nonetheless, it embodies the same architectural concept: using a closely held device to securely store seeds, utilizing that device to enable watch-only wallets, and passing PSBTs to the device for signing. It's an architecture that maximizes Independence and Privacy, two of the core Gordian ideals.
 
-The Resilience of Passport Founder's Edition, focused on its MicroSD backups, provides a pragmatic solution to the core issue of Key Fragility that users are likely to actually use because of its ease-of-use. However, it also creates some Key Fragility of its own due to the requirement of ByteWords to restore those backup. Passport Founder's Edition's support for multisigs provides a possible answer to the problem of Key Fragility, but much like Passport Core's BIP-39 word backups it's entirely left up to the user rather than offered as a strong suggestion.
+The Resilience of Passport Founder's Edition, focused on its MicroSD backups, provides a pragmatic solution to the core issue of Key Fragility that users are likely to actually use because of its ease-of-use. However, it also creates some Key Fragility of its own due to the requirement of ByteWords to restore those backup. Passport Founder's Edition's support for multisigs provides a possible answer to the problem of Key Fragility, but much like Passport Founder's Edition's BIP-39 word backups it's entirely left up to the user rather than offered as a strong suggestion.
 
 The Openness of Passport Founder's Edition is seen through some support for the UR specification, but it also seems to make do as is necessary to integrate with a variety of transaction coordinators. Again, this is a pragmatic solution, and one that likely offers the best integration today, but increased usage of URs could provide better interoperability with more apps going forward and even future-proof the design.
 
