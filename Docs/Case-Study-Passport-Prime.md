@@ -16,7 +16,7 @@ The Passport Prime hold seeds that can be used to sign transactions from a varie
 
 ### Setup Usage
 
-<a href="https://www.smartcustody.com/assets/screenshots/envoy-paired.jpg"><img src="https://www.smartcustody.com/assets/screenshots/envoy-paired.jpg" style="float: right" width=250px></a>
+<a href="https://www.smartcustody.com/assets/screenshots/envoy-paired.jpg"><img src="https://www.smartcustody.com/assets/screenshots/envoy-paired.jpg" align="right" width=250px></a>
 
 The rough setup procedure is as follows:
 
@@ -29,7 +29,7 @@ The rough setup procedure is as follows:
 
 ### Signing Usage
 
-<a href="https://www.smartcustody.com/assets/screenshots/envoy-transaction.jpg"><img src="https://www.smartcustody.com/assets/screenshots/envoy-transaction.jpg" style="float: right !important" width=250px></a>
+<a href="https://www.smartcustody.com/assets/screenshots/envoy-transaction.jpg"><img src="https://www.smartcustody.com/assets/screenshots/envoy-transaction.jpg" align="right" width=250px></a>
 
 In the simplest setup, transactions are created on Envoy, signed on Passport Prime, and then sent by Envoy.
 
