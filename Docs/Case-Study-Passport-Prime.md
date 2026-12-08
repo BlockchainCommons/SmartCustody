@@ -1,22 +1,22 @@
 # Passport Prime (KeyOS 1.4.1 / App Version 2.3.7)
 ### A #SmartCustody Case Study
 
-Foundation Devices' Passport Prime is an airgapped HD hardware wallet that acts as a _seed generator_, _seed vault_, and _cosigner_. It depends on a _transaction coordinator_, a role that can be managed by "Envoy by Foundation", which is software available for iOS or Android.
+Foundation Devices' Passport Prime is an airgapped HD hardware wallet that acts as a _seed generator_, _seed vault_, and _cosigner_. To create transactions, it depends on a _transaction coordinator_, a role that can be managed by "Envoy by Foundation", which is software available for iOS or Android, or over a dozen third-party apps.
 
 ## Overview
 
-Passport Prime is what you could call a third-generation hardware wallet. Foundation Devices previously produced two second-generation wallets, the Passport Founder's Edition and the Passport Core, which offered airgapped QR transmission, the first on a grayscale screen, the second on a color screen. Passport Prime is a totally new offering that has a larger color touchscreen and airgapped transmission managed by a secure bluetooth protocol called [QuantumLink](https://foundation.xyz/blog/quantumlink-reinventing-secure-wireless-communication). It also has a more fully featured operating system called KeyOS that allows third parties to produce their own applications for the system. Finally, it can also be used to store other secrets, such as FIDO keys, 2FA codes, and files.
+Passport Prime is what you could call a third-generation hardware wallet. Foundation Devices previously produced two second-generation wallets, the Passport Founder's Edition and the Passport Core, which offered airgapped QR transmission, the first with a grayscale screen, the second with a color screen. Passport Prime is a totally new offering that has a larger color touchscreen and airgapped transmission managed by a secure bluetooth protocol called [QuantumLink](https://foundation.xyz/blog/quantumlink-reinventing-secure-wireless-communication). It also has a more fully featured operating system called KeyOS that allows third parties to produce their own applications for the system. Finally, it can also be used to store other secrets, such as FIDO keys, 2FA codes, and files.
 
 * **Web Site:** https://foundation.xyz/products/passport-prime
 * **GitHub:** https://github.com/Foundation-Devices
 
 ## Usage
 
-The Passport Prime hold seeds that can be used to sign transactions from a variety of transaction coordinators. Its main uses are: setup; signing with Envoy; and signing with other transaction coordinators.
+The Passport Prime hold seeds that can be used to sign transactions created by a variety of transaction coordinators. Its main uses are: setup; signing with Envoy; and signing with other transaction coordinators.
 
 <a href="https://www.smartcustody.com/assets/screenshots/envoy-paired.jpg"><img src="https://www.smartcustody.com/assets/screenshots/envoy-paired.jpg" align="right" width=150px></a>
 
-### Setup Usage
+### Setup
 
 The rough setup procedure is as follows:
 
@@ -24,29 +24,31 @@ The rough setup procedure is as follows:
 2. Connect to Envoy. This will create a QuantumLink with your phone.
 3. Update OS. This will bring KeyOS up to date.
 4. Create PIN.
-5. Backup Master Key. This is done via NFC cards that are supplied with the Passport Prime. The master key is sharded with Shamir's secret sharing and one share is put on each of two NFC cards and the third is stored with Envoy (and from there to the cloud by Android or Apple). The master key can then be restored by any two shares.
-6. Account Created. Finally, an account is created on Envoy that can be used to generate addresses and transactions for use with your Passport Prime.
+5. Backup Master Key. This is done via NFC cards that are supplied with the Passport Prime. The master key is sharded with Shamir's secret sharing and one share is put on each of two NFC cards while the third is stored with Envoy (and from there to the cloud by Android or Apple). The master key can then be restored by any two shares.
+6. Account Created. Finally, a Bitcoin account is created on Envoy that can be used to generate addresses and transactions for use with your Passport Prime.
 
-### Signing Usage
+### Signing with Envoy
 
 <a href="https://www.smartcustody.com/assets/screenshots/envoy-transaction.jpg"><img src="https://www.smartcustody.com/assets/screenshots/envoy-transaction.jpg" align="right" width=150px></a>
 
-In the simplest setup, transactions are created on Envoy, signed on Passport Prime, and then sent by Envoy.
+In the simplest setup, transactions are created on Envoy, signed on Passport Prime, and then sent by Envoy using an internet node.
 
 1. Create a transaction on Envoy with amount, recipient, and fee.
-2. Choose to sign with your Passport.
-3. Be sure the Bitcoin app is open on Passport Prime.
-4. Look at the transaction on Passport Prime and be sure it's correct.
-5. Slide to sign on Passport Prime.
-6. Send the transaction from Envoy.
+2. Verify the transaction in Envoy.
+3. Choose to sign with your Passport Prime.
+4. Open the Bitcoin app on Passport Prime.
+5. Verify the transaction on Passport Prime.
+6. Slide to sign on Passport Prime.
+7. Send the transaction from Envoy.
+8. Envoy bounces the transaction off an internet node.
 
-Note that there is no reading of QRs. All of the communication is automatically managed by QuantumLink as long as your phone and Passport Prime are near each other.
+Note that there is no reading of QRs: all of the communication is automatically managed by QuantumLink as long as your phone and Passport Prime are near each other.
 
-Also be aware that the transactions are actually sent to the net by a third-party node. This can be found under the "Privacy" tab, which is by default set to a Foundation Devices Bitcoin server, but can be changed to another public server or a personal server.
+As noted, the transactions are actually sent to the net by a third-party node. This is an automated process, but you can change the internet node under the "Privacy" tab. By default, it's set to a Foundation Devices Bitcoin server, but that can be set to another public server or a personal server.
 
-### Other Coordinator Usage
+### Signing with Other Transaction Coordinators
 
-Though Envoy is required for first-time setup of a Passport Prime, afterward it can be connected to any of a number of transaction coordinators available from a long listing, accessible via UR (QR) or MicroSD. This is all done on the Passport Prime:
+Though Envoy is (currently) required for first-time setup of a Passport Prime, afterward it can be connected to any of a number of transaction coordinators using UR (QR) or MicroSD. This coordination is done from the Passport Prime:
 
 1. Select the Bitcoin app.
 2. Choose an account.
@@ -54,9 +56,9 @@ Though Envoy is required for first-time setup of a Passport Prime, afterward it 
 4. Select a wallet from the list.
 5. Choose singlesig or multisig.
 6. Show the Animated QR to the wallet.
-7. Continue to follow back-and-forth between devices.
+7. Continue to follow back-and-forth instructions between devices.
 
-We have been told that in KeyOS 1.5.0, it will also be possible to turn off the bluetooth that is used in the default Envoy setup as part of a "Tinfoil Hat" mode, to cut out a potential attack vector that is not being used if a user is instead choosing to work with another coordinator.
+We have been told that in KeyOS 1.5.0, it will also be possible to turn off the bluetooth that is used in the default Envoy setup as part of a "Tinfoil Hat" mode, to cut out a potential attack vector if it's not being used (though there are still advantages to using Envoy for key share and metadata backup, even if another network coordinator is selected).
 
 ## Backups
 
@@ -66,7 +68,7 @@ A Passport Prime using Envoy can also backup metadata, including settings, Bitco
 
 Foundation Devices' previous hardware wallet, the Passport Core, generally met the [Gordian Principles](https://developer.blockchaincommons.com/principles/). The Passport Prime expands on that with a more usable and accessible device.
 
-It interacts with the more specific Gordian Principles as follows:
+It interacts with the specific Gordian Principles as follows:
 
 ### Independence
 
@@ -74,13 +76,13 @@ Passport Prime gives users personal control of their seed and the choice among n
 
 **Pros:**
 
-* Passport Prime allows direct, personal control of all assets. The master seed resides on the Passport; transaction coordinators never receive private key date.
+* Passport Prime allows direct, personal control of all assets. The master seed resides on the Passport and nowhere else (unless the user chooses to backup the seed words by hand); transaction coordinators never receive private key date.
 * The current version of KeyOS can interact with Envoy or 16 third-party transaction coordinators, allowing the user to choose which apps they trust to create transactions.
-* If users choose Envoy, it has additional choice or which Bitcoin server to use, including public servers from well-known parties and personal servers.
+* If users choose Envoy, it has the additional choice of which Bitcoin server to use, including public servers from well-known parties and personal servers.
 
 **Neutral:**
 
-* Passport Prime is biased toward the use of Envoy by its default setup and tight connections with the software. Its best advantages, such as the use of QuantumLink, are only currently usable with Envoy.
+* Passport Prime is biased toward the use of Envoy by its default setup and tight connections with the software. Its best advantages, such as the use of QuantumLink, are only (currently) usable with Envoy.
 
 **Cons:**
 
@@ -88,12 +90,12 @@ Passport Prime gives users personal control of their seed and the choice among n
 
 ### Privacy
 
-The use of Passport Port and a Software App together keep a user's information close.
+The use of Passport Prime with a transaction coordinator keeps a user's information close.
 
 **Pros:** 
 
 * As a closely held device, Passport Prime maximizes the privacy possibilities for private keys.
-* Passport Prime is primarily accessible through QuantumLink or QR Codes. (USB-C connections are possible, but the others are almost certainly more secure.)
+* Passport Prime is primarily accessible through QuantumLink, QR Codes, or MicroSD. (USB-C connections are possible, but the other methods are almost certainly more secure.)
 
 **Neutral:**
 
@@ -103,7 +105,7 @@ The use of Passport Port and a Software App together keep a user's information c
 
 <a href="https://www.smartcustody.com/assets/screenshots/passportprime-tamper.jpg"><img src="https://www.smartcustody.com/assets/screenshots/passportprime-tamper.jpg" align="right" width=150px></a>
 
-Minimizing Single Points of Compromise (SPOC) protects data from theft: on the Passport Prime, it's managed through codes and PINs.
+Minimizing Single Points of Compromise (SPOC) protects data from theft: on the Passport Prime, that's managed through PINs, passphrases, sharding, and other methods.
 
 **Pros:**
 
@@ -111,9 +113,9 @@ Minimizing Single Points of Compromise (SPOC) protects data from theft: on the P
 * A Secure Element stores the private keys.
 * Tamper detection erases the master key if tampering is detected.
 * Key backups are protected with Shamir's Secret Sharing: two shares are required to compromise.
-* Metadata backups are protected with the user's master key, which never leaves their device (unless they backup the seed words somewhere).
+* Metadata backups are protected with the user's master key, which never leaves their device (unless they backup the seed words by hand).
 * Passport Prime can be used to easily generate multisigs on transaction coordinators.
-* An additional passphrase can be applied to an individual account.
+* An additional passphrase can be applied to an individual Bitcoin account.
 
 ### Resilience against SPOF
 
@@ -132,12 +134,12 @@ Minimizing Single Points of Failure (SPOF) protects data from loss. Like the Pas
 
 **Neutral:**
 
-* PIN can lock user out of device if lost, but the master key can still be recovered from cards.
+* PIN can lock user out of device if lost, but the master key can still be reconstructed from cards.
 * Passphrase can lock user out of account if lost, but it can still be rebuilt from backups.
 
 ### Openness
 
-Passport Core provides interoperability with a variety of transaction coordinators, though not always using the most interoperable specifications.
+Passport Core provides interoperability with a variety of transaction coordinators, though not always using the most interoperable specifications (in large part due to limitations of the ecosystem).
 
 **Pros:**
 
@@ -145,6 +147,7 @@ Passport Core provides interoperability with a variety of transaction coordinato
 * 16 transaction coordinators are interoperable with Passport Prime.
 * Some interoperability is managed through Uniform Resources (URs), including Gordian Envelopes.
 * [KeyOS code and Foundation SDK](https://github.com/Foundation-Devices/KeyOS) is open and inspectable.
+* KeyOS allows developers to create additional apps on the Passport Prime.
 * [Security audits and responses](https://foundation.xyz/security) are open.
 
 **Neutral:**
