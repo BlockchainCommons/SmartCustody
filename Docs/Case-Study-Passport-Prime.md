@@ -5,7 +5,7 @@ Foundation Devices' Passport Prime is an airgapped HD hardware wallet that acts 
 
 ## Overview
 
-Passport Prime is what you could call a third-generation hardware wallet. Foundation Devices previously produced a second-generation wallet, the Passport Core, which offered a small, grayscale touchscreen and airgapped QR transmission. Passport Prime is a totally new offering that has a larger color touchscreen and airgapped transmission managed by a secure bluetooth protocol called [QuantumLink](https://foundation.xyz/blog/quantumlink-reinventing-secure-wireless-communication). It also has a more fully futured operating system called KeyOS that allows third parties to produce their own applications for the system. Finally, it can also be used to store other secrets, such as FIDO keys, 2FA codes, and files.
+Passport Prime is what you could call a third-generation hardware wallet. Foundation Devices previously produced two second-generation wallets, the Passport Founder's Edition and the Passport Core, which offered airgapped QR transmission, the first on a grayscale screen, the second on a color screen. Passport Prime is a totally new offering that has a larger color touchscreen and airgapped transmission managed by a secure bluetooth protocol called [QuantumLink](https://foundation.xyz/blog/quantumlink-reinventing-secure-wireless-communication). It also has a more fully featured operating system called KeyOS that allows third parties to produce their own applications for the system. Finally, it can also be used to store other secrets, such as FIDO keys, 2FA codes, and files.
 
 * **Web Site:** https://foundation.xyz/products/passport-prime
 * **GitHub:** https://github.com/Foundation-Devices
@@ -27,7 +27,7 @@ The rough setup procedure is as follows:
 
 ### Signing Usage
 
-Transactions are created on Envoy, signed on Passport Prime, and then sent by Envoy.
+In the simplest setup, transactions are created on Envoy, signed on Passport Prime, and then sent by Envoy.
 
 1. Create a transaction on Envoy with amount, recipient, and fee.
 2. Choose to sign with your Passport.
@@ -38,11 +38,11 @@ Transactions are created on Envoy, signed on Passport Prime, and then sent by En
 
 Note that there is no reading of QRs. All of the communication is automatically managed by QuantumLink as long as your phone and Passport Prime are near each other.
 
-Also be aware that the transactions are actually sent to the net by a third-party node. This can be found under the "Privacy" tab, which is by default set to a Foundation Bitcoin server, but can be changed to another public server or a personal server.
+Also be aware that the transactions are actually sent to the net by a third-party node. This can be found under the "Privacy" tab, which is by default set to a Foundation Devices Bitcoin server, but can be changed to another public server or a personal server.
 
 ### Other Coordinator Usage
 
-Though Envoy is required for first-time setup of a Passport Prime, afterward it can be connected to any of a number of transaction coordinators available from a long listing. This is all done on the Passport Prime:
+Though Envoy is required for first-time setup of a Passport Prime, afterward it can be connected to any of a number of transaction coordinators available from a long listing, accessible via UR (QR) or MicroSD. This is all done on the Passport Prime:
 
 1. Select the Bitcoin app.
 2. Choose an account.
@@ -51,6 +51,8 @@ Though Envoy is required for first-time setup of a Passport Prime, afterward it 
 5. Choose singlesig or multisig.
 6. Show the Animated QR to the wallet.
 7. Continue to follow back-and-forth between devices.
+
+We have been told that in KeyOS 1.5.0, it will also be possible to turn off the bluetooth that is used in the default Envoy setup, to cut out a potential attack vector that is not being used if a user is instead choosing to work with another coordinator.
 
 ## Gordian Principles
 
@@ -211,11 +213,11 @@ Passport Prime contains a security microprocessor, the Microchip SAMA5D2 series 
 
 ## Final Notes
 
-Passport Core was a strongly user-centered device that implementedmuch the same architecture that Blockchain Commons suggests in its reference implementation [Gordian Seed Tool](https://apps.apple.com/us/app/gordian-seed-tool/id1545088229), but with a independent hardware foundation, which offers a smaller attack surface than a full mobile device such as an iPhone. Nonetheless, it embodied the same architectural concept: using a closely held device to securely store seeds, utilizing that device to enable watch-only wallets, and passing PSBTs to the device for signing. It's an architecture that maximizes Independence and Privacy, two of the core Gordian ideals.
+Foundation Devices' earlier hardware wallets were strongly user-centered device that implemented much the same architecture that Blockchain Commons suggests in its reference implementation [Gordian Seed Tool](https://apps.apple.com/us/app/gordian-seed-tool/id1545088229), but with a independent hardware foundation, which offers a smaller attack surface than a full mobile device such as an iPhone. Nonetheless, they embodied the same architectural concept: using a closely held device to securely store seeds, utilizing that device to enable watch-only wallets, and passing PSBTs to the wallet for signing. It's an architecture that maximizes Independence and Privacy, two of the core Gordian ideals.
 
 Passport Prime repeats that design, but with advancements. Many of those advancements just make the hardware wallet easier to use, heralding a third generation of hardware wallets that make their usage much easier and more accessible, which are crucial criteria for the use of security devices outside of users who are already security minded. 
 
-But Passport Prime also pushes on the already strong resilience of the Passport Core. Where the previous device did an excellent job of protecting against compromise (theft), its weaknesses tended to be in the possibility failure (loss). Though it suggested backups, it didn't require them, and even then those backups were protected by new passwords. There was always something that could be a Single Point of Failure. The Passport Prime's adoption instead of Shamir's Secret Sharing for its backups keeps the backups from being compromised (as long as they're kept separate) while also avoiding the need for a password that could be lost. All that's necessary is knowledge of how to use the cards (but that shouldn't be considered an insignificant barrier, especially not for inheritance scenarios).
+But Passport Prime also pushes on the already strong resilience of the Passport Core. Where the previous device did an excellent job of protecting against compromise (theft), its weaknesses tended to be in the possibility of failure (loss). Though it suggested backups, it didn't require them, and even then those backups were protected by new passwords. There was always something that could be a Single Point of Failure. The Passport Prime's adoption instead of Shamir's Secret Sharing for its backups keeps the backups from being compromised (as long as they're kept separate) while also avoiding the need for a password that could be lost. All that's necessary is knowledge of how to use the cards (but that shouldn't be considered an insignificant barrier, especially not for inheritance scenarios).
 
 ## Disclaimer
 
