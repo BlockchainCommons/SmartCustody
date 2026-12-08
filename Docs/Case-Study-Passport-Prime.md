@@ -52,7 +52,7 @@ Though Envoy is required for first-time setup of a Passport Prime, afterward it 
 6. Show the Animated QR to the wallet.
 7. Continue to follow back-and-forth between devices.
 
-We have been told that in KeyOS 1.5.0, it will also be possible to turn off the bluetooth that is used in the default Envoy setup, to cut out a potential attack vector that is not being used if a user is instead choosing to work with another coordinator.
+We have been told that in KeyOS 1.5.0, it will also be possible to turn off the bluetooth that is used in the default Envoy setup as part of a "Tinfoil Hat" mode, to cut out a potential attack vector that is not being used if a user is instead choosing to work with another coordinator.
 
 ## Backups
 
@@ -80,7 +80,7 @@ Passport Prime gives users personal control of their seed and the choice among n
 
 **Cons:**
 
-* Passport Prime seems to depend on Envoy for initial setup. This will not impact continued usage, but if a user ever had to reset their Envoy to factory settings or to deploy a new device, they would be dependent on the continued existence of Envoy.
+* Passport Prime currently depends on Envoy for initial setup. This will not impact continued usage, but if a user ever had to reset their Envoy to factory settings or to deploy a new device, they would be dependent on the continued existence of Envoy. We're told this requirement will go away with the advent of Tinfoil Hat mode.
 
 ### Privacy
 
