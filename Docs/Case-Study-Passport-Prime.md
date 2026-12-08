@@ -164,19 +164,19 @@ Protecting against Bitrot means ensuring that you don't lose funds due to obsole
 
 ### Convenience
 
-Convenience is often a danger to security. If something is more convenient, users will likely take that path than what's secure. The answer to the problem is increasing the convenience of secure devices, and that's just what Passport Prime does with its attractive full-color touchscreen, its touchless QuantumLink communication that works automatically, and its touchless NFC backups.
+Convenience is often a danger to security. If something is more convenient, users will likely take that path instead of what's secure. The answer to the problem is increasing the convenience of secure devices, and that's just what Passport Prime does with its attractive full-color touchscreen, its touchless QuantumLink communication that works automatically, and its touchless NFC backups.
 
 ### Disaster
 
-Though the Passport Prime doesn't advertise it, its core methodology of backing up to two different MicroSDs could be potent protection against Disaster if they were stored in widely separated locations.
+Though the Passport Prime doesn't advertise it, its core methodology of backing up to two different NFC cards could be potent protection against Disaster if they were stored in widely separated locations.
 
 ### Institutional Theft
 
-With private keys held on the Passport Prime, the possibilities of institutional theft are minimized. The transaction coordinator could be used as an attack vector if the user doesn't carefully check the PSBTs that they're signing, but Passport Prime does a good job of showing what precisely is in each transaction.
+With private keys held on the Passport Prime, the possibility of institutional theft is minimized. The transaction coordinator could be used as an attack vector if the user doesn't carefully check the PSBTs that they're signing, but Passport Prime does a good job of showing what is in each transaction.
 
 ### Key Fragility
 
-Passport Prime's use of Shamir's Secret Sharing resolves almost all problems with key fragility, particularly if the cards are stored in widely separate locations that is also separate from the hardware wallet. Because any two of three shares can be brought together (including the share stored in Envoy), two things would have to be lost for the key to be lost. The main problem then with key loss tend to degrade to Bitrot: if there's not knowledge in the future about how to parse the shares.
+Passport Prime's use of Shamir's Secret Sharing resolves almost all problems with key fragility, particularly if the cards are stored in widely separate locations that are also separate from the hardware wallet. Because any two of three shares can be brought together to reconstruct the master key (including the share stored in Envoy), two things would have to be lost for the key to be lost. The main problem then with key loss tend to degrade to Bitrot: there must be knowledge in the future about how to parse the shares.
 
 ### Network Attack
 
@@ -184,17 +184,17 @@ The use of an airgapped device to hold all seeds largely eliminates the possibil
 
 ### Physical Theft
 
-Passport Prime provides dual-protection against physical theft mainly by its PIN and its tamper detection. A passphrase optionally offers yet another level of protection.
+Passport Prime provides dual-protection against physical theft mainly through its PIN and its tamper detection. A passphrase optionally offers yet another level of protection.
 
 The back-ups are similarly protected as long as they're kept separate: one backup card being stolen reveals nothing about the secret.
 
 ### Social Engineering
 
-The Passport devices all faced a strong social engineering attack in October 2026 when a fraudulent email redirected users of the Passport to a phishing page. Foundation offered two defenses against this: first, their very distinctive [".xyz" webpage](https://foundation.xyz/); careful users who were directed to a different webpage would have immediately noticed the issue; and second, a strong set of warnings on the BIP-39 seed page on the Passport Prime, requiring users to check off acknowledgements that Foundation Devices would never ask for the seed words that the phishers were asking for.
+The Passport devices all faced a strong social engineering attack in October 2026 when a fraudulent email redirected users of the Passport to a phishing page. Foundation offered two defenses against this. First, through their very distinctive [".xyz" webpage](https://foundation.xyz/): careful users who were directed to a different webpage would have immediately noticed the issue. Second, through a strong set of warnings on the BIP-39 seed page on the Passport Prime requiring users to check off acknowledgements that Foundation Devices would never ask for the seed words that the phishers were asking for.
 
 ### Supply-Chain Attack
 
-The strong tamper-detection of Passport Prime makes a supply-chain attack likely to be detected if it occurs after the assembly of the device. Passport Prime also protects against any supply-chain attack on its bluetooth chip by ensuring that the bluetooth chip never has access to secure information: its decrypted after the communication by a key unknown to the bluetooth chip.
+The strong tamper-detection of Passport Prime makes a supply-chain attack likely to be detected if it occurs after the assembly of the device. Passport Prime also protects against any supply-chain attack on its bluetooth chip by ensuring that the bluetooth chip never has access to secure information: it's decrypted after the communication by a key that is unknown to the bluetooth chip.
 
 _Death/Incapacitation remains one of the largest outstanding adversaries, as the PIN-protected device might not be accessible to heirs. The KeyCards being protected by Shamir's secret sharing rather than a password offers a better methodology for inheritance, but the non-interoperability of the cards partially defeats that._
 
@@ -204,37 +204,39 @@ The Passport Prime's strongest interoperability is its ability to interact with 
 
 The ability for third parties to program in KeyOS with a full [SDK](https://docs.foundation.xyz/developers/get-started) offers another strong element of interoperability, though how well-used that will be is a question for the future.
 
-The biggest interoperability lack is the format for the sharded backups, which does not use a standard format such as `ur:sskr` and does not appear to be documented.
+The biggest interoperability lack is the format for the sharded backups, which does not use a standard format such as `ur:sskr`, is not self-described with metadata, and does not appear to be documented.
 
 ### Future Development Suggestions
 
-Interoperability could be improved by increased usage of URs, whose self-describing and self-verifying data is resistant to Bitrot and can be used by a variety of applications.
-
-In addition, URs could be specifically used in the following manners:
+Interoperability could be improved by increased usage of URs, whose self-describing and self-verifying data is resistant to Bitrot and can be used by a variety of applications. They could be specifically used in the following manners:
 
 * Most importantly, backup shares could stored as `ur:sskr`.
 * Similarly, `ur:seed` could be offered as an alternative import and export format.
 * Both of these formats could be made even more resilient with the use of `ur:envelope`, which allows for encoding with metadata.
 
-Full documentation of the QuantumLink spec and/or release of libraries for it so that other devices could use it would also help interoperability.
+Third-party support for QuantumLink would also improve interoperability:
 
-In addition, the improvements to backup resilience suggest the following improvements:
+* QuantumLink could be fully documented.
+* Libraries could be provided to use QuantumLink.
+
+Finally, the following UI choices could improve backup resilience:
 
 * Better documentation of how the shares should be stored separately.
 * Better documentation that a user could pass on to an executor to ensure shares can be reconstructed.
 
 ## Hardware & Software
 
-Passport Prime contains a security microprocessor, the Microchip SAMA5D2 series as well as a 608C Secure Element. The seed is stored split between these elements, XORed with a hash of the user's PIN or password. KeyOS is a microkernel operating system developed in Rust.
+Passport Prime contains a security microprocessor of the Microchip SAMA5D2 series, as well as a 608C Secure Element. The seed is stored split between these elements, XORed with a hash of the user's PIN or password. KeyOS is a microkernel operating system developed in Rust.
 
 ## Final Notes
 
-Foundation Devices' earlier hardware wallets were strongly user-centered device that implemented much the same architecture that Blockchain Commons suggests in its reference implementation [Gordian Seed Tool](https://apps.apple.com/us/app/gordian-seed-tool/id1545088229), but with a independent hardware foundation, which offers a smaller attack surface than a full mobile device such as an iPhone. Nonetheless, they embodied the same architectural concept: using a closely held device to securely store seeds, utilizing that device to enable watch-only wallets, and passing PSBTs to the wallet for signing. It's an architecture that maximizes Independence and Privacy, two of the core Gordian ideals.
+Foundation Devices' earlier hardware wallets were strongly user-centered device that implemented much the same architecture that Blockchain Commons suggests in its reference implementation [Gordian Seed Tool](https://apps.apple.com/us/app/gordian-seed-tool/id1545088229):
+a closely held device to securely store seeds, utilizing that device to enable watch-only wallets, and passing PSBTs to the wallet for signing. It's an architecture that maximizes Independence and Privacy, two of the core Gordian ideals. However, the early Passports combined that architectural concept with a independent hardware foundation, which offers a smaller attack surface than a full mobile device such as an iPhone, and so was a clear improvement.
 
-Passport Prime repeats that design, but with advancements. Many of those advancements just make the hardware wallet easier to use, heralding a third generation of hardware wallets that make their usage much easier and more accessible, which are crucial criteria for the use of security devices outside of users who are already security minded. 
+Passport Prime repeats that design, but with further advancements. Many of those advancements just make the hardware wallet simpler to use, heralding a third generation of hardware wallets that make their usage much easier and more accessible, which are crucial criteria for the use of security devices by users who aren't as security minded as early Bitcoin adopters.
 
-But Passport Prime also pushes on the already strong resilience of the Passport Core. Where the previous device did an excellent job of protecting against compromise (theft), its weaknesses tended to be in the possibility of failure (loss). Though it suggested backups, it didn't require them, and even then those backups were protected by new passwords. There was always something that could be a Single Point of Failure. The Passport Prime's adoption instead of Shamir's Secret Sharing for its backups keeps the backups from being compromised (as long as they're kept separate) while also avoiding the need for a password that could be lost. All that's necessary is knowledge of how to use the cards (but that shouldn't be considered an insignificant barrier, especially not for inheritance scenarios).
+Passport Prime also pushes on the already strong resilience of the Passport Founder's Edition and Passport Core. Where the previous devices did an excellent job of protecting against compromise (theft), their weaknesses tended to be in the possibility of failure (loss). Though they suggested backups, they didn't require them, and even then those backups were protected by new passwords. There was always something that could be a Single Point of Failure. The Passport Prime's adoption instead of Shamir's Secret Sharing for its backups keeps the backups from being compromised (as long as they're kept separate) while also avoiding the need for a password that could be lost. All that's necessary is knowledge of how to use the cards (but that should not be considered an insignificant barrier, especially not for inheritance scenarios).
 
 ## Disclaimer
 
-Foundation Devices is a Sustaining Sponsor of Blockchain Commons. Blockchain Commons also supported Foundation Devices is the development of the QuantumLink specification.
+Foundation Devices is a Sustaining Sponsor of Blockchain Commons. Blockchain Commons also supported Foundation Devices in the development of the QuantumLink specification. Nonetheless, this case study was written independently from Foundation Devices, other than the same ability to check for errors that we offer to all manufacturers. If you would like us to make a case study of your hardware wallet or other digital-asset tool, [let us know](mailto:team@blockchaincommons.com).
