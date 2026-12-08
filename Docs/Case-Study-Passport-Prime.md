@@ -14,9 +14,9 @@ Passport Prime is what you could call a third-generation hardware wallet. Founda
 
 The Passport Prime hold seeds that can be used to sign transactions from a variety of transaction coordinators. Its main uses are: setup; signing with Envoy; and signing with other transaction coordinators.
 
-### Setup Usage
-
 <a href="https://www.smartcustody.com/assets/screenshots/envoy-paired.jpg"><img src="https://www.smartcustody.com/assets/screenshots/envoy-paired.jpg" align="right" width=150px></a>
+
+### Setup Usage
 
 The rough setup procedure is as follows:
 
