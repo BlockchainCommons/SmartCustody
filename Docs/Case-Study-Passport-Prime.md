@@ -99,9 +99,9 @@ The use of Passport Port and a Software App together keep a user's information c
 
 * Because Passport Core supports interaction with a number of transaction coordinators, the question of whether honey pots of information could be created on the servers those apps connect to is left to them.
 
-<a href="https://www.smartcustody.com/assets/screenshots/passportprime-tamper.jpg"><img src="https://www.smartcustody.com/assets/screenshots/passportprime-tamper.jpg" align="right" width=150px></a>
-
 ### Resilience against SPOC
+
+<a href="https://www.smartcustody.com/assets/screenshots/passportprime-tamper.jpg"><img src="https://www.smartcustody.com/assets/screenshots/passportprime-tamper.jpg" align="right" width=150px></a>
 
 Minimizing Single Points of Compromise (SPOC) protects data from theft: on the Passport Prime, it's managed through codes and PINs.
 
@@ -115,9 +115,9 @@ Minimizing Single Points of Compromise (SPOC) protects data from theft: on the P
 * Passport Prime can be used to easily generate multisigs on transaction coordinators.
 * An additional passphrase can be applied to an individual account.
 
-<a href="https://www.smartcustody.com/assets/screenshots/passportprime-restore.jpg"><img src="https://www.smartcustody.com/assets/screenshots/passportprime-restore.jpg" align="right" width=150px></a>
-
 ### Resilience against SPOF
+
+<a href="https://www.smartcustody.com/assets/screenshots/passportprime-restore.jpg"><img src="https://www.smartcustody.com/assets/screenshots/passportprime-restore.jpg" align="right" width=150px></a>
 
 Minimizing Single Points of Failure (SPOF) protects data from loss. Like the Passport Core, the Passport Prime continues to offer protection through an integrated backup systems.
 
