@@ -29,6 +29,8 @@ The rough setup procedure is as follows:
 
 ### Signing Usage
 
+<a href="https://www.smartcustody.com/assets/screenshots/envoy-transaction.jpg"><img src="https://www.smartcustody.com/assets/screenshots/envoy-transaction.jpg" style="float: right !important" width=250px></a>
+
 In the simplest setup, transactions are created on Envoy, signed on Passport Prime, and then sent by Envoy.
 
 1. Create a transaction on Envoy with amount, recipient, and fee.
